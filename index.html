@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Редактор изображений</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-sky-100 p-4 font-sans text-gray-800">
+  <div class="w-full max-w-4xl bg-white rounded-xl p-6 shadow-lg">
+    <h2 class="text-xl font-semibold mb-5">Редактор изображений</h2>
+
+    <div class="flex flex-wrap gap-5">
+      <!-- Панель управления -->
+      <div class="flex-1 basis-64 border border-gray-200 rounded-lg p-4">
+        <p class="text-xs font-semibold text-gray-600 uppercase tracking-wider mb-2">Фильтры</p>
+        <div class="grid grid-cols-2 gap-2 mb-4">
+          <button type="button" data-filter="brightness" class="filter-btn active py-2 px-3 border rounded-md text-sm transition bg-blue-600 text-white border-blue-600">
+            Яркость
+          </button>
+          <button type="button" data-filter="saturation" class="filter-btn py-2 px-3 border border-gray-300 rounded-md text-sm bg-white hover:bg-gray-100 transition">
+            Насыщенность
+          </button>
+          <button type="button" data-filter="inversion" class="filter-btn py-2 px-3 border border-gray-300 rounded-md text-sm bg-white hover:bg-gray-100 transition">
+            Инверсия
+          </button>
+          <button type="button" data-filter="grayscale" class="filter-btn py-2 px-3 border border-gray-300 rounded-md text-sm bg-white hover:bg-gray-100 transition">
+            Ч/Б
+          </button>
+        </div>
+
+        <div class="mb-5">
+          <div class="flex justify-between text-sm mb-1.5">
+            <span id="filter-name" class="font-medium">Яркость</span>
+            <span id="filter-value" class="text-gray-600">100%</span>
+          </div>
+          <input type="range" id="filter-slider" min="0" max="200" value="100" class="w-full accent-blue-600 cursor-pointer" />
+        </div>
+
+        <p class="text-xs font-semibold text-gray-600 uppercase tracking-wider mb-2">Поворот и отражение</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="rotate-left" class="py-2 px-3 border border-gray-300 rounded-md text-sm bg-white hover:bg-gray-100 transition">
+            ↺ -90°
+          </button>
+          <button type="button" id="rotate-right" class="py-2 px-3 border border-gray-300 rounded-md text-sm bg-white hover:bg-gray-100 transition">
+            ↻ +90°
+          </button>
+          <button type="button" id="flip-h" class="py-2 px-3 border border-gray-300 rounded-md text-sm bg-white hover:bg-gray-100 transition">
+            ↔ По гориз.
+          </button>
+          <button type="button" id="flip-v" class="py-2 px-3 border border-gray-300 rounded-md text-sm bg-white hover:bg-gray-100 transition">
+            ↕ По верт.
+          </button>
+        </div>
+      </div>
+
+      <!-- Область предпросмотра -->
+      <div class="flex-[1.4] basis-80 min-h-[280px] max-h-[380px] flex items-center justify-center bg-gray-50 border border-dashed border-gray-200 rounded-lg overflow-hidden p-3">
+        <img
+          id="preview-img"
+          src="https://codingnepalweb.com/demos/image-editor-javascript/image-placeholder.svg"
+          alt="Предпросмотр"
+          class="max-w-full max-h-full object-contain transition-transform duration-200"
+        />
+      </div>
+    </div>
+
+    <!-- Нижняя панель кнопок -->
+    <div class="flex flex-wrap justify-between items-center mt-5 gap-3">
+      <button type="button" id="reset-btn" class="py-2 px-4 border border-gray-300 rounded-md text-sm text-gray-700 bg-white hover:bg-gray-100 transition">
+        Сбросить
+      </button>
+      <div class="flex gap-2.5">
+        <input type="file" id="file-input" accept="image/*" hidden />
+        <button type="button" id="choose-btn" class="py-2 px-4 border border-gray-300 rounded-md text-sm font-medium bg-white hover:bg-gray-100 transition">
+          Выбрать фото
+        </button>
+        <button type="button" id="save-btn" class="py-2 px-4 rounded-md text-sm font-medium bg-green-600 text-white hover:bg-green-700 transition">
+          Сохранить
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
